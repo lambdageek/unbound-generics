@@ -21,9 +21,7 @@ import Control.Monad ()
 import Control.Monad.Identity
 
 import Control.Monad.Catch (MonadThrow, MonadCatch, MonadMask)
-#if MIN_VERSION_base(4,9,0)
 import qualified Control.Monad.Fail as Fail
-#endif
 #if MIN_VERSION_mtl(2,3,0)
 import Control.Monad (MonadPlus)
 import Control.Monad.Fix (MonadFix)
@@ -77,9 +75,7 @@ newtype FreshMT m a = FreshMT { unFreshMT :: St.StateT Integer m a }
     , MonadMask
     )
 
-#if MIN_VERSION_base(4,9,0)
 deriving instance Fail.MonadFail m => Fail.MonadFail (FreshMT m)
-#endif
 
 -- | Run a 'FreshMT' computation (with the global index starting at zero).
 runFreshMT :: Monad m => FreshMT m a -> m a

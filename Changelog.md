@@ -1,5 +1,8 @@
 # NEXT
 
+* Remove CPP and Cabal conditionals for compilers older than GHC 8.0 (`base < 4.9`), which the package bounds already exclude
+* Update CI actions; remove the unused Travis CI configuration
+
 # 0.4.5
 
 * Bump `containers` and `ansi-wl-pprint` upper bounds

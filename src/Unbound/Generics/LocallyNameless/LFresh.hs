@@ -65,9 +65,7 @@ import Data.Monoid
 import Data.Typeable (Typeable)
 
 import Control.Monad.Catch (MonadThrow, MonadCatch, MonadMask)
-#if MIN_VERSION_base(4,9,0)
 import qualified Control.Monad.Fail as Fail
-#endif
 #if MIN_VERSION_mtl(2,3,0)
 import Control.Monad (MonadPlus)
 import Control.Monad.Fix (MonadFix)
@@ -128,9 +126,7 @@ newtype LFreshMT m a = LFreshMT { unLFreshMT :: ReaderT (Set AnyName) m a }
     , MonadMask
     )
 
-#if MIN_VERSION_base(4,9,0)
 deriving instance Fail.MonadFail m => Fail.MonadFail (LFreshMT m)
-#endif
 
 -- | Run an 'LFreshMT' computation in an empty context.
 runLFreshMT :: LFreshMT m a -> m a
