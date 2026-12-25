@@ -17,7 +17,6 @@ module Unbound.Generics.LocallyNameless.Bind (
   Bind(..)
   ) where
 
-import Control.Applicative (Applicative(..), (<$>))
 import Control.DeepSeq (NFData(..))
 import Data.Monoid ((<>), All(..))
 

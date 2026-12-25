@@ -48,7 +48,7 @@ module Unbound.Generics.PermM (
 
 import Prelude (Eq(..), Show(..), (.), ($), Monad(return), Ord(..), Maybe(..), otherwise, (&&), Bool(..), id, uncurry, Functor(..))
 import Data.Monoid hiding ((<>))
-import Data.List
+import Data.List ((++), all, foldl', foldr, length, map, zipWith)
 import Data.Map (Map)
 import Data.Semigroup as Sem
 import qualified Data.Map as M
@@ -168,4 +168,4 @@ mkPerm :: Ord a => [a] -> [a] -> Maybe (Perm a)
 mkPerm xs ys
   | length xs /= length ys = Nothing
   | otherwise =
-    fmap ppToPerm . ($emptyPP) . foldr (>=>) return $ zipWith extendPP xs ys
+    fmap ppToPerm . ($ emptyPP) . foldr (>=>) return $ zipWith extendPP xs ys

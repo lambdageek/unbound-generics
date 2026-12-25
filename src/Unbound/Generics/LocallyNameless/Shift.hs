@@ -11,7 +11,6 @@
 {-# LANGUAGE TypeFamilies #-}
 module Unbound.Generics.LocallyNameless.Shift where
 
-import Control.Applicative
 import Control.DeepSeq (NFData(..))
 import Data.Monoid (Monoid(..), All(..))
 

@@ -8,7 +8,7 @@
 {-# LANGUAGE CPP, DeriveGeneric, DeriveDataTypeable #-}
 module Calc where
 
-#if MIN_VERSION_base(4,9,0) && !MIN_VERSION_base(4,13,0)
+#if !MIN_VERSION_base(4,13,0)
 import Control.Monad.Fail (MonadFail)
 #endif
 import Control.Arrow (second)
@@ -70,11 +70,7 @@ extendEnv :: Var -> Expr -> Env -> Env
 extendEnv v e rho w =
   if v == w then Just e else rho w
 
-whnf :: (
-#if MIN_VERSION_base(4,9,0)
-  MonadFail m,
-#endif
-  Fresh m) => Env -> Expr -> m Expr
+whnf :: (MonadFail m, Fresh m) => Env -> Expr -> m Expr
 whnf rho (V v) = case rho v of
   Just e -> return e
   Nothing -> fail $ "unbound variable " ++ show v
@@ -83,11 +79,7 @@ whnf rho (Add e1 e2) = do
   v1 <- whnf rho e1
   v2 <- whnf rho e2
   add v1 v2
-  where add :: (
-#if MIN_VERSION_base(4,9,0)
-          MonadFail m,
-#endif
-          Monad m) => Expr -> Expr -> m Expr
+  where add :: (MonadFail m, Monad m) => Expr -> Expr -> m Expr
         add (C i1) (C i2) = return (C $ i1 + i2)
         add _ _ = fail "add of two non-integers"
 whnf rho0 (Let b) = do
@@ -102,11 +94,7 @@ whnf rho0 (LetStar b) = do
   rho' <- whnfLsb lsb rho0
   whnf rho' body
 
-whnfLsb :: (
-#if MIN_VERSION_base(4,9,0)
-  MonadFail m,
-#endif
-  Fresh m) => LetStarBinds -> Env -> m Env
+whnfLsb :: (MonadFail m, Fresh m) => LetStarBinds -> Env -> m Env
 whnfLsb EmptyLSB = return
 whnfLsb (ConsLSB rbnd) = \rho -> do
   let ((v, Embed e), lsb) = unrebind rbnd

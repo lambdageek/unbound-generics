@@ -10,8 +10,8 @@
 {-# LANGUAGE DeriveGeneric, TypeFamilies #-}
 module Unbound.Generics.LocallyNameless.Embed where
 
-import Control.Applicative (pure, (<$>))
 import Control.DeepSeq (NFData(..))
+import Data.Kind (Type)
 import Data.Monoid (mempty, All(..))
 import Data.Profunctor (Profunctor(..))
 
@@ -36,7 +36,7 @@ newtype Embed t = Embed t deriving (Eq, Ord, Generic)
 
 class IsEmbed e where
   -- | The term type embedded in the embedding 'e'
-  type Embedded e :: *
+  type Embedded e :: Type
   -- | Insert or extract the embedded term.
   -- If you're not using the lens library, see 'Unbound.Generics.LocallyNameless.Operations.embed'
   -- and 'Unbound.Generics.LocallyNameless.Operations.unembed'

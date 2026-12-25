@@ -6,8 +6,7 @@
 -- Stability  : experimental
 --
 -- Names stand for values.  They may be bound or free.
-{-# LANGUAGE DeriveDataTypeable
-             , DeriveGeneric
+{-# LANGUAGE DeriveGeneric
              , ExistentialQuantification
              , FlexibleContexts
              , GADTs #-}
@@ -48,7 +47,7 @@ import GHC.Generics (Generic)
 -- 
 data Name a = Fn String !Integer    -- free names
             | Bn !Integer !Integer  -- bound names / binding level + pattern index
-            deriving (Eq, Ord, Typeable, Generic)
+            deriving (Eq, Ord, Generic)
 
 instance NFData (Name a) where
   rnf (Fn s n) = rnf s `seq` rnf n `seq` ()
