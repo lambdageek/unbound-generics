@@ -1,6 +1,7 @@
 # NEXT
 
 * Remove CPP and Cabal conditionals for compilers older than GHC 8.0 (`base < 4.9`), which the package bounds already exclude
+* Remove redundant imports and fix other GHC warnings in the library and benchmark
 * Update CI actions and pin them to commit SHAs; add Dependabot version updates for GitHub Actions; remove the unused Travis CI configuration
 
 # 0.4.5

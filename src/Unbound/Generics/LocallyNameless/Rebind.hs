@@ -12,7 +12,6 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Unbound.Generics.LocallyNameless.Rebind where
 
-import Control.Applicative ((<*>), (<$>))
 import Control.DeepSeq (NFData(..))
 import Data.Monoid ((<>), All(..))
 import GHC.Generics

@@ -46,7 +46,6 @@ module Unbound.Generics.LocallyNameless.Operations
        , unignore
        ) where
 
-import Control.Applicative (Applicative)
 import Control.Monad (MonadPlus(mzero))
 import Data.Functor.Contravariant (Contravariant)
 import Data.Monoid ((<>))

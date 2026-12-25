@@ -1,13 +1,11 @@
 -- | Untyped lambda calc for benchmarking
-{-# LANGUAGE DeriveGeneric, DeriveDataTypeable #-}
+{-# LANGUAGE DeriveGeneric #-}
 module BenchLam where
 
-import Control.Applicative
 import Control.Monad (replicateM)
 import Data.List (foldl')
 
 import GHC.Generics (Generic)
-import Data.Typeable (Typeable)
 
 import Control.DeepSeq (NFData(..), deepseq)
 import Criterion (Benchmark, env, bench, nf)
@@ -20,7 +18,7 @@ data Term =
   V !Var
   | App !Term !Term
   | Lam !(Bind Var Term)
-    deriving (Show, Generic, Typeable)
+    deriving (Show, Generic)
 
 instance Alpha Term
 instance NFData Term

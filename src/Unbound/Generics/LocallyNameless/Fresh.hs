@@ -15,7 +15,7 @@
 {-# OPTIONS_GHC -Wwarn #-}
 module Unbound.Generics.LocallyNameless.Fresh where
 
-import Control.Applicative (Applicative, Alternative)
+import Control.Applicative (Alternative)
 import Control.Monad ()
 
 import Control.Monad.Identity

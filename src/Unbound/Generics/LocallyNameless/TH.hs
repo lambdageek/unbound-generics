@@ -13,7 +13,6 @@
 module Unbound.Generics.LocallyNameless.TH (makeClosedAlpha) where
 import Language.Haskell.TH
 
-import Control.Applicative (Applicative(..))
 import Data.Monoid (Monoid(..))
 import Unbound.Generics.LocallyNameless.Alpha (Alpha(..))
 

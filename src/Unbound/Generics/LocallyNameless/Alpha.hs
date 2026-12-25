@@ -33,7 +33,6 @@ module Unbound.Generics.LocallyNameless.Alpha (
   , incrLevelCtx
   , decrLevelCtx
   , isZeroLevelCtx
-  , ctxLevel
   -- * Internal
   , gaeq
   , gfvAny
@@ -53,12 +52,10 @@ module Unbound.Generics.LocallyNameless.Alpha (
   , retractFFM
   ) where
 
-import Control.Applicative (Applicative(..), (<$>))
 import Control.Arrow (first)
 import Control.Monad (liftM)
 import Data.Function (on)
 import Data.Functor.Contravariant (Contravariant(..))
-import Data.Foldable (Foldable(..))
 import Data.List (intersect)
 import Data.List.NonEmpty (NonEmpty)
 import Data.Monoid (Monoid(..), All(..))
